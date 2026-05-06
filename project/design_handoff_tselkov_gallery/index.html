@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en" data-coart="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2A0820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Oleg Tselkov — Selected Works</title>
+<link rel="stylesheet" href="assets/colors_and_type.css">
+<template id="__bundler_thumbnail" data-bg-color="#2A0820">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2A0820"/>
+    <circle cx="600" cy="370" r="200" fill="#5BB58C"/>
+    <text x="600" y="690" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="80" fill="#ffffff">Tselkov</text>
+  </svg>
+</template>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--coart-paper);
+    color: var(--fg-1);
+    font-family: var(--body-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { display: block; max-width: 100%; }
+
+  /* page chrome */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-7);
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+    z-index: 5;
+  }
+  .page-header .mark {
+    font-family: var(--ui-font);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--coart-ink-900);
+  }
+  .page-header .meta {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  /* HERO --------------------------------------------------------------- */
+  .hero {
+    padding: var(--space-9) var(--space-8) var(--space-8);
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-7);
+    align-items: end;
+  }
+  .hero-overline {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    margin-bottom: var(--space-5);
+  }
+  .hero-overline::before {
+    content: "";
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--coart-ink-900);
+    vertical-align: middle;
+    margin-right: 14px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif-display);
+    font-weight: 400;
+    font-size: clamp(56px, 8.5vw, 132px);
+    line-height: 0.96;
+    letter-spacing: -0.018em;
+    margin: 0;
+    color: var(--coart-ink-900);
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--coart-purple-600);
+  }
+  .hero-sub {
+    margin-top: var(--space-5);
+    max-width: 50ch;
+    font-family: var(--font-serif-body);
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--fg-2);
+    font-style: italic;
+  }
+  .hero-meta {
+    text-align: right;
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    line-height: 2.2;
+  }
+  .hero-meta strong {
+    display: block;
+    font-family: var(--font-serif-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 36px;
+    letter-spacing: -0.01em;
+    color: var(--coart-purple-600);
+    text-transform: none;
+    margin-bottom: var(--space-2);
+    line-height: 1;
+  }
+
+  /* INTRO -------------------------------------------------------------- */
+  .intro {
+    padding: var(--space-8) var(--space-8) var(--space-9);
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: var(--space-8);
+    align-items: start;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .intro .label {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    position: sticky;
+    top: var(--space-6);
+  }
+  .intro .label .num {
+    display: block;
+    font-family: var(--font-serif-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 56px;
+    letter-spacing: -0.01em;
+    color: var(--coart-purple-600);
+    text-transform: none;
+    line-height: 1;
+    margin-bottom: var(--space-3);
+  }
+  .intro-body p {
+    font-family: var(--font-serif-body);
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--coart-ink-900);
+    margin: 0 0 var(--space-5);
+    max-width: 62ch;
+  }
+  .intro-body p.lede {
+    font-size: 26px;
+    line-height: 1.45;
+    font-style: italic;
+    color: var(--coart-ink-900);
+    margin-bottom: var(--space-6);
+  }
+  .intro-body p:last-child { margin-bottom: 0; }
+  .intro-body p .drop {
+    float: left;
+    font-family: var(--font-serif-display);
+    font-size: 84px;
+    line-height: 0.85;
+    padding-right: 12px;
+    padding-top: 6px;
+    color: var(--coart-purple-600);
+    font-weight: 400;
+  }
+
+  /* WORK ARTICLE ------------------------------------------------------- */
+  .work {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .work-header {
+    padding: var(--space-9) var(--space-8) var(--space-6);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-7);
+    align-items: end;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .work-num {
+    font-family: var(--font-serif-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 88px;
+    color: var(--coart-purple-600);
+    line-height: 0.85;
+    letter-spacing: -0.01em;
+  }
+  .work-num::before {
+    content: "№ ";
+    font-style: normal;
+    font-size: 0.35em;
+    letter-spacing: 0.15em;
+    color: var(--fg-2);
+    vertical-align: 0.85em;
+    margin-right: 6px;
+  }
+  .work-title h2 {
+    font-family: var(--font-serif-display);
+    font-weight: 400;
+    font-size: clamp(44px, 5.5vw, 84px);
+    line-height: 0.96;
+    letter-spacing: -0.012em;
+    margin: 0;
+    color: var(--coart-ink-900);
+  }
+  .work-title h2 em {
+    font-style: italic;
+    color: var(--coart-pink-600);
+  }
+  .work-title .artist {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    margin-bottom: var(--space-4);
+  }
+  .work-meta {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    text-align: right;
+    line-height: 2.1;
+  }
+  .work-meta b {
+    color: var(--coart-ink-900);
+    font-weight: 500;
+  }
+
+  /* full image showcase, on a deep ground tuned per-painting */
+  .work-canvas {
+    padding: var(--space-9) var(--space-7);
+    color: #fff;
+  }
+  .work-canvas.purple { background: #110A18; }
+  .work-canvas.green  { background: #06201A; }
+  .work-canvas.pink   { background: #2A0820; }
+
+  .work-frame {
+    margin: 0 auto;
+    max-width: 1280px;
+    background: #fff;
+    padding: var(--space-2);
+  }
+  .work-canvas.purple .work-frame {
+    box-shadow:
+      0 50px 120px -30px rgba(106,61,156,.55),
+      0 20px 40px -10px rgba(0,0,0,.5);
+  }
+  .work-canvas.green .work-frame {
+    box-shadow:
+      0 50px 120px -30px rgba(58,184,188,.45),
+      0 20px 40px -10px rgba(0,0,0,.5);
+  }
+  .work-canvas.pink .work-frame {
+    box-shadow:
+      0 50px 120px -30px rgba(232,88,166,.45),
+      0 20px 40px -10px rgba(0,0,0,.5);
+  }
+  .work-frame img {
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .work-rule {
+    margin: var(--space-7) auto 0;
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.7fr 1.6fr;
+    gap: var(--space-5);
+    border-top: 1px solid rgba(255,255,255,.18);
+    padding-top: var(--space-5);
+  }
+  .work-rule dd { white-space: nowrap; }
+  .work-rule dd.wrap { white-space: normal; }
+  .work-rule dt {
+    font-family: var(--ui-font);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+    margin-bottom: var(--space-2);
+  }
+  .work-rule dd {
+    margin: 0;
+    font-family: var(--font-serif-display);
+    font-size: 22px;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  /* essay attached to a work */
+  .work-essay {
+    padding: var(--space-9) var(--space-8);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-9);
+    align-items: start;
+  }
+  .work-essay .essay-side {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  .work-essay .essay-side .stamp {
+    margin-bottom: var(--space-4);
+  }
+  .work-essay .essay-side h3 {
+    font-family: var(--font-serif-display);
+    font-weight: 400;
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--coart-ink-900);
+    text-transform: none;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .work-essay .essay-side h3 em {
+    font-style: italic;
+    color: var(--coart-purple-600);
+  }
+  .work-essay .essay-side figure {
+    margin: var(--space-6) 0 0;
+  }
+  .work-essay .essay-side .portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1280 / 819;
+    object-fit: cover;
+    object-position: 30% 40%;
+    filter: contrast(1.02);
+  }
+  .work-essay .essay-side figcaption {
+    font-family: var(--font-serif-body);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--fg-2);
+    margin-top: var(--space-3);
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .work-essay .essay-text p {
+    font-family: var(--font-serif-body);
+    font-size: 19px;
+    line-height: 1.75;
+    color: var(--coart-ink-900);
+    margin: 0 0 var(--space-5);
+    max-width: 60ch;
+  }
+  .work-essay .essay-text p:last-child { margin-bottom: 0; }
+  .work-essay .essay-text .pull {
+    border-left: 3px solid var(--coart-purple-600);
+    padding-left: var(--space-5);
+    margin: var(--space-7) 0;
+    font-family: var(--font-serif-display);
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--coart-ink-900);
+    max-width: 28ch;
+  }
+  .work-essay .essay-text .pull.green { border-left-color: var(--coart-teal-500); }
+  .work-essay .essay-text .pull.pink  { border-left-color: var(--coart-pink-600); }
+
+  /* QUOTE BAR ---------------------------------------------------------- */
+  .quote-bar {
+    background: linear-gradient(135deg, #6A3D9C 0%, #3AB8BC 100%);
+    color: #fff;
+    padding: var(--space-9) var(--space-8);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(0deg,  rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: 80% 100%;
+    -webkit-mask-image: radial-gradient(ellipse at 95% 100%, black 0%, transparent 55%);
+            mask-image: radial-gradient(ellipse at 95% 100%, black 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .quote-bar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-bar .ticks {
+    font-family: var(--font-serif-display);
+    font-size: 120px;
+    line-height: 0.7;
+    letter-spacing: -0.05em;
+    color: rgba(255,255,255,.85);
+    margin-bottom: var(--space-3);
+  }
+  .quote-bar p {
+    font-family: var(--font-serif-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.5vw, 52px);
+    line-height: 1.2;
+    color: #fff;
+    margin: 0;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .quote-bar cite {
+    display: block;
+    margin-top: var(--space-6);
+    font-family: var(--font-serif-body);
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(255,255,255,.86);
+  }
+  .quote-bar cite::before { content: "— "; }
+
+  /* FOOTER ------------------------------------------------------------- */
+  footer.page-footer {
+    padding: var(--space-7) var(--space-8);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-6);
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  footer.page-footer .right {
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  /* RESPONSIVE --------------------------------------------------------- */
+  @media (max-width: 1000px) {
+    .page-header { padding: var(--space-4) var(--space-5); }
+    .hero {
+      grid-template-columns: 1fr;
+      align-items: start;
+      padding: var(--space-7) var(--space-5);
+      gap: var(--space-5);
+    }
+    .hero h1 { font-size: clamp(48px, 12vw, 84px); }
+    .hero-meta { text-align: left; }
+    .intro {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      padding: var(--space-7) var(--space-5);
+    }
+    .intro .label { position: static; }
+    .work-header {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      padding: var(--space-7) var(--space-5) var(--space-5);
+      align-items: start;
+    }
+    .work-meta { text-align: left; }
+    .work-canvas { padding: var(--space-7) var(--space-5); }
+    .work-rule { grid-template-columns: 1fr 1fr; }
+    .work-essay {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      padding: var(--space-7) var(--space-5);
+    }
+    .quote-bar { padding: var(--space-7) var(--space-5); }
+    .quote-bar .ticks { font-size: 80px; }
+    footer.page-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-6) var(--space-5);
+    }
+  }
+  @media (max-width: 540px) {
+    .work-rule { grid-template-columns: 1fr; }
+  }
+  /* contact block ----------------------------------------------------- */
+  .contact-block {
+    margin: var(--space-6) 0 var(--space-2);
+    padding: var(--space-5) var(--space-5);
+    border: 1px solid rgba(0,0,0,.10);
+    border-left: 3px solid var(--coart-purple-600);
+    background: rgba(255,255,255,.5);
+    border-radius: 4px;
+    font-family: var(--ui-font);
+  }
+  .contact-block .contact-lede {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    margin: 0 0 var(--space-3);
+  }
+  .contact-block ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: var(--space-2);
+  }
+  .contact-block li {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px;
+    font-family: var(--font-serif-body);
+    font-size: 17px;
+    color: var(--coart-ink-900, #1a1a1a);
+  }
+  .contact-block .country {
+    font-family: var(--ui-font);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+    min-width: 28px;
+  }
+  .contact-block .name { font-style: italic; }
+  .contact-block .phone {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .contact-block .channels {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-left: 4px;
+  }
+  .contact-block .ch {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    color: var(--fg-2);
+    transition: color var(--dur-med) var(--ease-out-soft), background var(--dur-med) var(--ease-out-soft);
+    text-decoration: none;
+  }
+  .contact-block .ch svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+  .contact-block .ch.tg:hover { color: #229ED9; }
+  .contact-block .ch.wa:hover { color: #25D366; }
+
+  /* language switcher */
+  .lang-switch { display: inline-flex; align-items: center; gap: 6px; margin-left: var(--space-3); }
+  .lang-btn {
+    appearance: none; background: transparent; border: 0; font: inherit;
+    color: var(--fg-2); cursor: pointer; font-family: var(--ui-font);
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 4px 2px; transition: color var(--dur-med) var(--ease-out-soft);
+    border-bottom: 1px solid transparent;
+  }
+  .lang-btn[aria-pressed="true"] { color: var(--coart-ink-900); border-bottom-color: var(--coart-purple-600, currentColor); }
+  .lang-btn:hover { color: var(--coart-ink-900); }
+  .lang-sep { color: var(--fg-3); font-size: 11px; }
+
+  /* MOBILE OPTIMISATION (≤ 720px) ---------------------------------- */
+  @media (max-width: 720px) {
+    html, body { overflow-x: hidden; }
+    img { max-width: 100%; height: auto; }
+
+    /* Header: stack on mobile, language switcher becomes a sticky
+       full-width pill with large 44px tap targets */
+    .page-header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-3);
+      padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-4) var(--space-3);
+    }
+    .page-header .mark { font-size: 11px; letter-spacing: 0.2em; }
+    .page-header .meta {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: var(--space-2) var(--space-3);
+      font-size: 11px;
+    }
+    .lang-switch {
+      margin-left: auto;
+      gap: 4px;
+      padding: 2px;
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,.6);
+    }
+    .lang-btn {
+      min-width: 48px; min-height: 36px;
+      padding: 0 14px;
+      font-size: 13px; letter-spacing: 0.18em;
+      border-radius: 999px;
+      border-bottom: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--coart-ink-900, #1a1a1a);
+      color: #fff;
+    }
+    .lang-sep { display: none; }
+
+    /* Hero: tighter and more vertical, smaller meta */
+    .hero { padding: var(--space-6) var(--space-4); gap: var(--space-4); }
+    .hero-overline { font-size: 11px; letter-spacing: 0.18em; }
+    .hero h1 { font-size: clamp(40px, 11vw, 64px); line-height: 1.04; }
+    .hero-sub { font-size: 16px; line-height: 1.55; }
+    .hero-meta { font-size: 12px; }
+    .hero-meta strong { font-size: 36px; }
+
+    /* Intro */
+    .intro { padding: var(--space-6) var(--space-4); gap: var(--space-4); }
+    .intro .lede { font-size: 19px; line-height: 1.5; }
+    .intro p { font-size: 16px; line-height: 1.65; }
+    .intro .drop { font-size: 48px; }
+    .intro .label .num { font-size: 11px; }
+
+    /* Work cards: full vertical stack, no horizontal padding tricks */
+    .work-header {
+      padding: var(--space-6) var(--space-4) var(--space-4);
+      gap: var(--space-3);
+    }
+    .work-num { font-size: 36px; }
+    .work-title .artist { font-size: 11px; letter-spacing: 0.18em; }
+    .work-title h2 { font-size: clamp(34px, 9vw, 56px); line-height: 1.05; }
+    .work-meta { font-size: 12px; }
+    .work-meta b { font-size: 14px; }
+
+    .work-canvas { padding: var(--space-5) var(--space-4); }
+    .work-frame { border-radius: 0; }
+    .work-rule {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+    .work-rule dt { font-size: 11px; letter-spacing: 0.16em; }
+    .work-rule dd { font-size: 15px; }
+
+    .work-essay { padding: var(--space-6) var(--space-4); gap: var(--space-5); }
+    .essay-side { order: 1; }
+    .essay-text { order: 2; }
+    .essay-side .stamp { font-size: 11px; letter-spacing: 0.2em; }
+    .essay-side h3 { font-size: clamp(24px, 7vw, 32px); line-height: 1.15; }
+    .essay-side figure { margin: var(--space-3) 0 0; }
+    .essay-side figcaption { font-size: 12px; line-height: 1.45; }
+    .essay-text p { font-size: 16px; line-height: 1.65; }
+    .essay-text .pull { font-size: 19px; line-height: 1.4; padding: var(--space-4) var(--space-3); }
+
+    /* Closing quote */
+    .quote-bar { padding: var(--space-6) var(--space-4); }
+    .quote-bar .ticks { font-size: 56px; }
+    .quote-bar p { font-size: 22px; line-height: 1.3; }
+    .quote-bar cite { font-size: 13px; }
+
+    /* Footer */
+    footer.page-footer {
+      padding: var(--space-5) var(--space-4) max(var(--space-5), env(safe-area-inset-bottom));
+      font-size: 12px;
+    }
+    footer.page-footer .right { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+
+    .contact-block {
+      margin: var(--space-5) 0 0;
+      padding: var(--space-4);
+    }
+    .contact-block li { font-size: 15px; gap: 6px 10px; }
+    .contact-block .ch { width: 28px; height: 28px; }
+    .contact-block .ch svg { width: 16px; height: 16px; }
+  }
+
+  /* Tighten further at ≤ 380px */
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 38px; }
+    .work-title h2 { font-size: 32px; }
+    .essay-text .pull { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header" role="banner">
+  <div class="mark" data-i18n="header.mark">Selected Works · Curated Presentation</div>
+  <div class="meta">
+    <span data-i18n="header.place">PARIS</span>
+    <span>2000 — 2014</span>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO ------------------------------------------------------------- -->
+  <section class="hero" aria-label="Collection hero">
+    <div>
+      <div class="hero-overline">Oleg Tselkov · Олег Целков</div>
+      <h1 data-i18n-html="hero.title">One face, painted <em>endlessly</em>.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Three canvases by one of Russia's most singular non-conformists — pink, purple and electric green, the same featureless mask staring back across half a century.</p>
+    </div>
+    <div class="hero-meta">
+      <strong>03</strong>
+      <span data-i18n="hero.meta">Works in this collection</span>
+    </div>
+  </section>
+
+  <!-- INTRO ------------------------------------------------------------ -->
+  <section class="intro" aria-label="About the collection">
+    <div class="label">
+      <span class="num">№ 00</span>
+      <span data-i18n="intro.label">About</span>
+    </div>
+    <div class="intro-body">
+      <p class="lede" data-i18n="intro.lede">Oleg Tselkov spent six decades painting one face — and somehow it never repeats. Each canvas is a fresh interrogation of the same featureless mask: who is behind it, and why does it keep smiling at us?</p>
+      <p data-i18n-html="intro.p1"><span class="drop">T</span>he three works gathered here span fourteen years of Tselkov's Parisian period — from a monumental millennial canvas in pink and acid green to two late masterpieces in deep ecclesiastical violet. Read in sequence, they show the same mask traveling through three quite different moods: a solitary figure mid-step, a body conversing with itself, and a pair of players locked in a slow, theatrical game.</p>
+      <p data-i18n="intro.p2">This page presents all three paintings in full, with their cataloguing data and short curatorial notes. It is meant to read as a curated room — three canvases, given the space they ask for.</p>
+    </div>
+  </section>
+
+  <!-- WORK 01 — Walk --------------------------------------------------- -->
+  <article class="work" aria-labelledby="work-01-title">
+    <header class="work-header">
+      <div class="work-num">01</div>
+      <div class="work-title">
+        <div class="artist">Oleg Tselkov</div>
+        <h2 id="work-01-title" data-i18n="w1.title">Walk.</h2>
+      </div>
+      <div class="work-meta">
+        <div><b>2000</b></div>
+        <div data-i18n="common.oil">Oil on canvas</div>
+        <div>235 × 190 cm</div>
+      </div>
+    </header>
+
+    <div class="work-canvas pink">
+      <figure class="work-frame">
+        <img src="assets/painting/walk.jpg" alt="Walk — a monumental green-faced figure mid-step against a flat pink ground, oil on canvas, 2000">
+      </figure>
+      <dl class="work-rule" aria-label="Catalogue data">
+        <div><dt data-i18n="rule.title">Title</dt><dd data-i18n="w1.titleShort">Walk</dd></div>
+        <div><dt data-i18n="rule.artist">Artist</dt><dd data-i18n="common.artist">Oleg Tselkov</dd></div>
+        <div><dt data-i18n="rule.year">Year</dt><dd>2000</dd></div>
+        <div class="size-cell"><dt data-i18n="rule.size">Medium &amp; Size</dt><dd data-i18n="w1.size">Oil on canvas · 235 × 190 cm</dd></div>
+      </dl>
+    </div>
+
+    <div class="work-essay">
+      <div class="essay-side">
+        <div class="stamp" data-i18n="w1.stamp">Notes № 01</div>
+        <h3 data-i18n-html="w1.h3">A figure <em>caught</em> mid-step.</h3>
+        <figure>
+          <img class="portrait" src="assets/painting/jonusauskas-portrait.jpg" alt="Dr. Laurynas Jonušauskas in conversation in front of Walk at the Arty Cube gallery, Vilnius">
+          <figcaption data-i18n="w1.cap">Dr. Laurynas Jonušauskas in front of Walk at the Arty Cube gallery, Vilnius.</figcaption>
+        </figure>
+        <div class="contact-block" aria-label="Acquisition contacts">
+          <div class="contact-lede" data-i18n="contact.lede">To discuss acquisition of the painting:</div>
+          <ul>
+            <li>
+              <span class="country" data-i18n="contact.rf">RF</span>
+              <span class="name" data-i18n="contact.rf.name">Alexey Rakov</span>
+              <a class="phone" href="tel:+79630511547">+7 963 051 15 47</a>
+              <span class="channels" aria-hidden="true">
+                <a class="ch tg" href="https://t.me/+79630511547" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.27 9.6 19c.36 0 .51-.15.7-.33l1.67-1.6 3.46 2.53c.63.35 1.09.17 1.26-.59l2.29-10.7c.22-.95-.34-1.32-.95-1.1L3.4 11.2c-.93.36-.92.88-.16 1.12l3.93 1.23 9.13-5.75c.43-.28.82-.13.5.16z"/></svg></a>
+                <a class="ch wa" href="https://wa.me/79630511547" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .12 5.34.12 11.92a11.84 11.84 0 0 0 1.6 5.96L0 24l6.27-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.45-8.43zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.46-4.45 9.86-9.96 9.86zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+              </span>
+            </li>
+            <li>
+              <span class="country" data-i18n="contact.lt">LT</span>
+              <span class="name" data-i18n="contact.lt.name">Dimitri Sloboda</span>
+              <a class="phone" href="tel:+37061727824">+370 617 27 824</a>
+              <span class="channels" aria-hidden="true">
+                <a class="ch tg" href="https://t.me/+37061727824" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.27 9.6 19c.36 0 .51-.15.7-.33l1.67-1.6 3.46 2.53c.63.35 1.09.17 1.26-.59l2.29-10.7c.22-.95-.34-1.32-.95-1.1L3.4 11.2c-.93.36-.92.88-.16 1.12l3.93 1.23 9.13-5.75c.43-.28.82-.13.5.16z"/></svg></a>
+                <a class="ch wa" href="https://wa.me/37061727824" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .12 5.34.12 11.92a11.84 11.84 0 0 0 1.6 5.96L0 24l6.27-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.45-8.43zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.46-4.45 9.86-9.96 9.86zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="essay-text">
+        <p data-i18n="w1.p1">Walk is the largest and earliest work in this presentation — almost two and a half metres tall, painted at the turn of the millennium. A single mask-figure crosses the frame in heavy, deliberate stride, head turned slightly to meet the viewer. The body is monumental, almost sculptural; the gesture is walking, but the pose is closer to a saint mid-procession than a passer-by.</p>
+
+        <p data-i18n="w1.p2">The chromatic gambit is pure early-2000s Tselkov: a flat, sweet bubble-gum pink, occupying the picture wall-to-wall, against which a single figure is rendered in the same acid green that returns in Billiard thirteen years later. The pink is not a background — it is a substance, a stage and a sky at once.</p>
+
+        <p class="pull pink" data-i18n="w1.pull">"My characters do not walk through cities. They walk through the painting itself."</p>
+
+        <p data-i18n="w1.p3">Note the small blue ring on the figure's hand — the only object in the entire painting that is neither pink nor green, and the only detail that places this giant in any kind of human story. It is the painter's quiet joke: a two-metre saint, dressed for an occasion, wearing one bead.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- WORK 02 — Head with Legs ---------------------------------------- -->
+  <article class="work" aria-labelledby="work-02-title">
+    <header class="work-header">
+      <div class="work-num">02</div>
+      <div class="work-title">
+        <div class="artist">Oleg Tselkov</div>
+        <h2 id="work-02-title" data-i18n-html="w2.title">Head <em>with</em> Legs.</h2>
+      </div>
+      <div class="work-meta">
+        <div><b>2014</b></div>
+        <div data-i18n="common.oil">Oil on canvas</div>
+        <div>130 × 195 cm</div>
+      </div>
+    </header>
+
+    <div class="work-canvas purple">
+      <figure class="work-frame">
+        <img src="assets/painting/head-with-legs.jpg" alt="Head with Legs — a purple anthropomorphic head being met by a luminous green foot, oil on canvas, 2014">
+      </figure>
+      <dl class="work-rule" aria-label="Catalogue data">
+        <div><dt data-i18n="rule.title">Title</dt><dd data-i18n="w2.titleShort">Head with Legs</dd></div>
+        <div><dt data-i18n="rule.artist">Artist</dt><dd data-i18n="common.artist">Oleg Tselkov</dd></div>
+        <div><dt data-i18n="rule.year">Year</dt><dd>2014</dd></div>
+        <div><dt data-i18n="rule.size">Medium &amp; Size</dt><dd data-i18n="w2.size" style="font-weight: 400">Oil on canvas · 130 × 195 cm</dd></div>
+      </dl>
+    </div>
+
+    <div class="work-essay">
+      <div class="essay-side">
+        <div class="stamp" data-i18n="w2.stamp">Notes № 02</div>
+        <h3 data-i18n-html="w2.h3">A face that <em>refuses</em> to be a face.</h3>
+        <figure>
+          <img class="portrait" src="assets/painting/tselkov-portrait.png" alt="Oleg Tselkov in his Paris studio, photographed beside Head with Legs">
+          <figcaption>Oleg Tselkov in the "Arty Cube" gallery (Vilnius), photographed beside Head with Legs.</figcaption>
+        </figure>
+        <div class="contact-block" aria-label="Acquisition contacts">
+          <div class="contact-lede" data-i18n="contact.lede">To discuss acquisition of the painting:</div>
+          <ul>
+            <li>
+              <span class="country" data-i18n="contact.rf">RF</span>
+              <span class="name" data-i18n="contact.rf.name">Alexey Rakov</span>
+              <a class="phone" href="tel:+79630511547">+7 963 051 15 47</a>
+              <span class="channels" aria-hidden="true">
+                <a class="ch tg" href="https://t.me/+79630511547" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.27 9.6 19c.36 0 .51-.15.7-.33l1.67-1.6 3.46 2.53c.63.35 1.09.17 1.26-.59l2.29-10.7c.22-.95-.34-1.32-.95-1.1L3.4 11.2c-.93.36-.92.88-.16 1.12l3.93 1.23 9.13-5.75c.43-.28.82-.13.5.16z"/></svg></a>
+                <a class="ch wa" href="https://wa.me/79630511547" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .12 5.34.12 11.92a11.84 11.84 0 0 0 1.6 5.96L0 24l6.27-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.45-8.43zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.46-4.45 9.86-9.96 9.86zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+              </span>
+            </li>
+            <li>
+              <span class="country" data-i18n="contact.lt">LT</span>
+              <span class="name" data-i18n="contact.lt.name">Dimitri Sloboda</span>
+              <a class="phone" href="tel:+37061727824">+370 617 27 824</a>
+              <span class="channels" aria-hidden="true">
+                <a class="ch tg" href="https://t.me/+37061727824" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.27 9.6 19c.36 0 .51-.15.7-.33l1.67-1.6 3.46 2.53c.63.35 1.09.17 1.26-.59l2.29-10.7c.22-.95-.34-1.32-.95-1.1L3.4 11.2c-.93.36-.92.88-.16 1.12l3.93 1.23 9.13-5.75c.43-.28.82-.13.5.16z"/></svg></a>
+                <a class="ch wa" href="https://wa.me/37061727824" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .12 5.34.12 11.92a11.84 11.84 0 0 0 1.6 5.96L0 24l6.27-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.45-8.43zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.46-4.45 9.86-9.96 9.86zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="essay-text">
+        <p data-i18n-html="w2.p1">Since the early 1960s, Tselkov has painted the same protagonist — a smooth, eyeless, broadly grinning head he calls simply <em>the Mask</em>. Critics have read it variously as a Soviet everyman, a clown without a circus, a self-portrait, or humanity reduced to its most stubborn essence. Tselkov refuses each reading and offers no other.</p>
+
+        <p data-i18n="w2.p2">In Head with Legs, the Mask is no longer alone. A single luminous green foot enters the frame from the right, scaled almost to match the head itself, planted across the picture as if it had just stepped onto a stage. The two forms touch but do not fight; the head grins, the foot rests. There is an old, sly comedy here — the body parts of one creature staging a small play for another.</p>
+
+        <p class="pull" data-i18n="w2.pull">"I do not paint people. I paint a face that the centuries have not yet washed off."</p>
+
+        <p data-i18n="w2.p3">The colour pairing is what makes the work unmistakably late Tselkov: a deep ecclesiastical violet against an acid, electric green. Both are pushed through repeated thin glazes — oil over oil, week after week — until the surface holds light from inside. Stand near it and the purple seems to breathe; step back and the green foot lifts off the canvas like a stage cut-out.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- WORK 03 — Billiard ---------------------------------------------- -->
+  <article class="work" aria-labelledby="work-03-title">
+    <header class="work-header">
+      <div class="work-num">03</div>
+      <div class="work-title">
+        <div class="artist">Oleg Tselkov</div>
+        <h2 id="work-03-title" data-i18n="w3.title">Billiard.</h2>
+      </div>
+      <div class="work-meta">
+        <div><b>2013</b></div>
+        <div data-i18n="common.oil">Oil on canvas</div>
+        <div>97 × 195 cm</div>
+      </div>
+    </header>
+
+    <div class="work-canvas green">
+      <figure class="work-frame">
+        <img src="assets/painting/billiard.jpg" alt="Billiard — two of Tselkov's masks, one green and one pink, gripping cues across a wide horizontal canvas, oil on canvas, 2013">
+      </figure>
+      <dl class="work-rule" aria-label="Catalogue data">
+        <div><dt data-i18n="rule.title">Title</dt><dd data-i18n="w3.titleShort">Billiard</dd></div>
+        <div><dt data-i18n="rule.artist">Artist</dt><dd data-i18n="common.artist">Oleg Tselkov</dd></div>
+        <div><dt data-i18n="rule.year">Year</dt><dd>2013</dd></div>
+        <div class="size-cell"><dt data-i18n="rule.size">Medium &amp; Size</dt><dd data-i18n="w3.size">Oil on canvas · 97 × 195 cm</dd></div>
+      </dl>
+    </div>
+
+    <div class="work-essay">
+      <div class="essay-side">
+        <div class="stamp" data-i18n="w3.stamp">Notes № 03</div>
+        <h3 data-i18n-html="w3.h3">Two players, one <em>endless</em> game.</h3>
+        <figure>
+          <img class="portrait" src="assets/painting/billiard-superhow.jpg" alt="Billiard being installed at the SuperHow gallery in Vilnius, three people lifting and steadying the framed canvas on the wall">
+          <figcaption>The "Billiard" at the "SuperHow" gallery (Vilnius) — installation day.</figcaption>
+        </figure>
+        <div class="contact-block" aria-label="Acquisition contacts">
+          <div class="contact-lede" data-i18n="contact.lede">To discuss acquisition of the painting:</div>
+          <ul>
+            <li>
+              <span class="country" data-i18n="contact.rf">RF</span>
+              <span class="name" data-i18n="contact.rf.name">Alexey Rakov</span>
+              <a class="phone" href="tel:+79630511547">+7 963 051 15 47</a>
+              <span class="channels" aria-hidden="true">
+                <a class="ch tg" href="https://t.me/+79630511547" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.27 9.6 19c.36 0 .51-.15.7-.33l1.67-1.6 3.46 2.53c.63.35 1.09.17 1.26-.59l2.29-10.7c.22-.95-.34-1.32-.95-1.1L3.4 11.2c-.93.36-.92.88-.16 1.12l3.93 1.23 9.13-5.75c.43-.28.82-.13.5.16z"/></svg></a>
+                <a class="ch wa" href="https://wa.me/79630511547" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .12 5.34.12 11.92a11.84 11.84 0 0 0 1.6 5.96L0 24l6.27-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.45-8.43zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.46-4.45 9.86-9.96 9.86zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+              </span>
+            </li>
+            <li>
+              <span class="country" data-i18n="contact.lt">LT</span>
+              <span class="name" data-i18n="contact.lt.name">Dimitri Sloboda</span>
+              <a class="phone" href="tel:+37061727824">+370 617 27 824</a>
+              <span class="channels" aria-hidden="true">
+                <a class="ch tg" href="https://t.me/+37061727824" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.27 9.6 19c.36 0 .51-.15.7-.33l1.67-1.6 3.46 2.53c.63.35 1.09.17 1.26-.59l2.29-10.7c.22-.95-.34-1.32-.95-1.1L3.4 11.2c-.93.36-.92.88-.16 1.12l3.93 1.23 9.13-5.75c.43-.28.82-.13.5.16z"/></svg></a>
+                <a class="ch wa" href="https://wa.me/37061727824" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.46 0 .12 5.34.12 11.92a11.84 11.84 0 0 0 1.6 5.96L0 24l6.27-1.64a11.93 11.93 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.18-3.45-8.43zM12.04 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.72.97.99-3.62-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.46-4.45 9.86-9.96 9.86zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.07-.13-.27-.2-.57-.35z"/></svg></a>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="essay-text">
+        <p data-i18n="w3.p1">Billiard is unusually wide — almost two metres across, but only ninety-seven centimetres tall — a deliberate cinemascope cropping that forces the viewer to read the picture left-to-right, like a frieze. Two of Tselkov's masks face each other across the table: one a vivid acid green, the other a hot magenta-pink, both gripping their cues with thick, gloved fists.</p>
+
+        <p data-i18n="w3.p2">The cues themselves do most of the choreography. They cross the canvas like beams in a Renaissance crucifixion, dividing the picture into geometric panels of dark teal and bottle-green. The single small ball, tucked into the lower-left corner near a green hand, is almost an afterthought — the game is not really about the ball.</p>
+
+        <p class="pull green" data-i18n="w3.pull">"Painting is the only kind of silence I trust."</p>
+
+        <p data-i18n="w3.p3">Where Head with Legs is a single body in conversation with itself, Billiard is a pair held in stalemate. Both faces wear the same impassive grin Tselkov has been painting for fifty years; only the colour changes. Read together, the two canvases form a small theatre — solo, then duet — of the same enduring character.</p>
+
+        <p data-i18n="w3.p4">Painted in Paris in 2013, Billiard preceded Head with Legs by a single year and was kept by the artist as part of a private studio sequence. It is presented here for the first time alongside its companion piece.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- QUOTE ------------------------------------------------------------ -->
+  <aside class="quote-bar" aria-label="Closing quote">
+    <div class="quote-bar-inner">
+      <div class="ticks" aria-hidden="true">,,</div>
+      <p data-i18n="quote.text">I have painted one face all my life. I am not yet finished with it.</p>
+      <cite data-i18n="common.artist">Oleg Tselkov</cite>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="page-footer" role="contentinfo">
+  <div data-i18n="footer.copy">© 2026 · Curatorial presentation</div>
+  <div class="right">
+    <span data-i18n="footer.cat">Catalogue · 03 Works</span>
+    <span>Paris · 2000 — 2014</span>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  const I18N = {
+    en: {
+      "header.mark": "Selected Works · Curated Presentation",
+      "header.place": "Paris · Atelier",
+      "hero.title": "One face, painted <em>endlessly</em>.",
+      "hero.sub": "Three canvases by one of Russia's most singular non-conformists — pink, purple and electric green, the same featureless mask staring back across half a century.",
+      "hero.meta": "Works in this collection",
+      "intro.label": "About",
+      "intro.lede": "Oleg Tselkov spent six decades painting one face — and somehow it never repeats. Each canvas is a fresh interrogation of the same featureless mask: who is behind it, and why does it keep smiling at us?",
+      "intro.p1": "<span class=\"drop\">T</span>he three works gathered here span fourteen years of Tselkov's Parisian period — from a monumental millennial canvas in pink and acid green to two late masterpieces in deep ecclesiastical violet. Read in sequence, they show the same mask traveling through three quite different moods: a solitary figure mid-step, a body conversing with itself, and a pair of players locked in a slow, theatrical game.",
+      "intro.p2": "This page presents all three paintings in full, with their cataloguing data and short curatorial notes. It is meant to read as a curated room — three canvases, given the space they ask for.",
+      "common.artist": "Oleg Tselkov",
+      "common.oil": "Oil on canvas",
+      "rule.title": "Title", "rule.artist": "Artist", "rule.year": "Year", "rule.size": "Medium & Size",
+      "w1.title": "Walk.", "w1.titleShort": "Walk", "w1.size": "Oil on canvas · 235 × 190 cm",
+      "w1.stamp": "Notes № 01",
+      "w1.h3": "A figure <em>caught</em> mid-step.",
+      "w1.cap": "Dr. Laurynas Jonušauskas in front of Walk at the Arty Cube gallery, Vilnius.",
+      "w1.p1": "Walk is the largest and earliest work in this presentation — almost two and a half metres tall, painted at the turn of the millennium. A single mask-figure crosses the frame in heavy, deliberate stride, head turned slightly to meet the viewer. The body is monumental, almost sculptural; the gesture is walking, but the pose is closer to a saint mid-procession than a passer-by.",
+      "w1.p2": "The chromatic gambit is pure early-2000s Tselkov: a flat, sweet bubble-gum pink, occupying the picture wall-to-wall, against which a single figure is rendered in the same acid green that returns in Billiard thirteen years later. The pink is not a background — it is a substance, a stage and a sky at once.",
+      "w1.pull": "\"My characters do not walk through cities. They walk through the painting itself.\"",
+      "w1.p3": "Note the small blue ring on the figure's hand — the only object in the entire painting that is neither pink nor green, and the only detail that places this giant in any kind of human story. It is the painter's quiet joke: a two-metre saint, dressed for an occasion, wearing one bead.",
+      "w2.title": "Head <em>with</em> Legs.", "w2.titleShort": "Head with Legs", "w2.size": "Oil on canvas · 130 × 195 cm",
+      "w2.stamp": "Notes № 02",
+      "w2.h3": "A face that <em>refuses</em> to be a face.",
+      "w2.cap": "Oleg Tselkov in the \"Arty Cube\" gallery (Vilnius), photographed beside Head with Legs.",
+      "w2.p1": "Since the early 1960s, Tselkov has painted the same protagonist — a smooth, eyeless, broadly grinning head he calls simply <em>the Mask</em>. Critics have read it variously as a Soviet everyman, a clown without a circus, a self-portrait, or humanity reduced to its most stubborn essence. Tselkov refuses each reading and offers no other.",
+      "w2.p2": "In Head with Legs, the Mask is no longer alone. A single luminous green foot enters the frame from the right, scaled almost to match the head itself, planted across the picture as if it had just stepped onto a stage. The two forms touch but do not fight; the head grins, the foot rests. There is an old, sly comedy here — the body parts of one creature staging a small play for another.",
+      "w2.pull": "\"I do not paint people. I paint a face that the centuries have not yet washed off.\"",
+      "w2.p3": "The colour pairing is what makes the work unmistakably late Tselkov: a deep ecclesiastical violet against an acid, electric green. Both are pushed through repeated thin glazes — oil over oil, week after week — until the surface holds light from inside. Stand near it and the purple seems to breathe; step back and the green foot lifts off the canvas like a stage cut-out.",
+      "w3.title": "Billiard.", "w3.titleShort": "Billiard", "w3.size": "Oil on canvas · 97 × 195 cm",
+      "w3.stamp": "Notes № 03",
+      "w3.h3": "Two players, one <em>endless</em> game.",
+      "w3.cap": "Hanging Billiard at the \"SuperHow\" gallery, Vilnius — installation day.",
+      "w3.p1": "Billiard is unusually wide — almost two metres across, but only ninety-seven centimetres tall — a deliberate cinemascope cropping that forces the viewer to read the picture left-to-right, like a frieze. Two of Tselkov's masks face each other across the table: one a vivid acid green, the other a hot magenta-pink, both gripping their cues with thick, gloved fists.",
+      "w3.p2": "The cues themselves do most of the choreography. They cross the canvas like beams in a Renaissance crucifixion, dividing the picture into geometric panels of dark teal and bottle-green. The single small ball, tucked into the lower-left corner near a green hand, is almost an afterthought — the game is not really about the ball.",
+      "w3.pull": "\"Painting is the only kind of silence I trust.\"",
+      "w3.p3": "Where Head with Legs is a single body in conversation with itself, Billiard is a pair held in stalemate. Both faces wear the same impassive grin Tselkov has been painting for fifty years; only the colour changes. Read together, the two canvases form a small theatre — solo, then duet — of the same enduring character.",
+      "w3.p4": "Painted in Paris in 2013, Billiard preceded Head with Legs by a single year and was kept by the artist as part of a private studio sequence. It is presented here for the first time alongside its companion piece.",
+      "quote.text": "I have painted one face all my life. I am not yet finished with it.",
+      "contact.lede": "To discuss acquisition of the painting:",
+      "contact.rf": "RF", "contact.rf.name": "Alexey Rakov",
+      "contact.lt": "LT", "contact.lt.name": "Dimitri Sloboda",
+      "footer.copy": "© 2026 · Curatorial presentation",
+      "footer.cat": "Catalogue · 03 Works"
+    },
+    ru: {
+      "header.mark": "Избранные работы · Кураторская презентация",
+      "header.place": "Париж · Ателье",
+      "hero.title": "Одно лицо, написанное <em>бесконечно</em>.",
+      "hero.sub": "Три полотна одного из самых своеобразных русских нонконформистов — розовый, фиолетовый и электрический зелёный, и одна и та же безымянная маска, смотрящая на нас сквозь полвека.",
+      "hero.meta": "работы в коллекции",
+      "intro.label": "О коллекции",
+      "intro.lede": "Олег Целков шесть десятилетий пишет одно и то же лицо — и оно ни разу не повторяется. Каждый холст — это новый допрос одной и той же безымянной маски: кто за ней, и почему она продолжает нам улыбаться?",
+      "intro.p1": "<span class=\"drop\">Т</span>ри работы, собранные здесь, охватывают четырнадцать лет парижского периода Целкова — от монументального полотна рубежа тысячелетий в розовом и кислотно-зелёном до двух поздних шедевров в глубоком церковно-фиолетовом. Прочитанные подряд, они показывают одну и ту же маску в трёх разных состояниях: одиночная фигура в шаге, тело, разговаривающее с самим собой, и двое игроков, застывших в медленной театральной партии.",
+      "intro.p2": "Эта страница представляет все три картины целиком, с каталожными данными и короткими кураторскими заметками. Она задумана как курируемый зал — три холста, которым дано всё пространство, которое они просят.",
+      "common.artist": "Олег Целков",
+      "common.oil": "Масло, холст",
+      "rule.title": "Название", "rule.artist": "Автор", "rule.year": "Год", "rule.size": "Техника и размер",
+      "w1.title": "Прогулка.", "w1.titleShort": "Прогулка", "w1.size": "Масло, холст · 235 × 190 см",
+      "w1.stamp": "Заметки № 01",
+      "w1.h3": "Фигура, <em>застывшая</em> на полушаге.",
+      "w1.cap": "Доктор Laurynas Jonušauskas рядом с работой «Прогулка» в галерее Arty Cube, Вильнюс.",
+      "w1.p1": "«Прогулка» — самая большая и самая ранняя работа в этой презентации: почти два с половиной метра в высоту, написанная на рубеже тысячелетий. Одиночная фигура-маска пересекает кадр тяжёлым, продуманным шагом, слегка разворачивая голову к зрителю. Тело монументально, почти скульптурно; жест — ходьба, но поза скорее ближе к святому в процессии, чем к прохожему.",
+      "w1.p2": "Цветовой ход здесь — чистый Целков начала 2000-х: плоский сладкий розовый цвет жевательной резинки, заполняющий картину от края до края, против которого одинокая фигура написана тем же кислотно-зелёным, который вернётся в «Бильярде» тринадцатью годами позже. Розовый здесь не фон — это вещество, сцена и небо одновременно.",
+      "w1.pull": "«Мои персонажи не ходят по городам. Они ходят внутри самой картины».",
+      "w1.p3": "Обратите внимание на маленькое синее колечко на руке фигуры — единственный предмет во всей картине, который не розовый и не зелёный, и единственная деталь, помещающая этого великана в какую-то человеческую историю. Тихая шутка художника: двухметровый святой, одетый к случаю и в одной бусине.",
+      "w2.title": "Голова <em>с</em> ногами.", "w2.titleShort": "Голова с ногами", "w2.size": "Масло, холст · 130 × 195 см",
+      "w2.stamp": "Заметки № 02",
+      "w2.h3": "Лицо, которое <em>отказывается</em> быть лицом.",
+      "w2.cap": "Олег Целков в галерее «Arty Cube» (Вильнюс) рядом с работой «Голова с ногами».",
+      "w2.p1": "С начала 1960-х Целков пишет одного и того же героя — гладкую, безглазую и широко улыбающуюся голову, которую он называет просто <em>Маской</em>. Критики видели в ней и советского обывателя, и клоуна без цирка, и автопортрет, и человечество, сведённое к своей самой упорной сути. Целков отвергает любое прочтение и не предлагает другого.",
+      "w2.p2": "В «Голове с ногами» Маска уже не одна. Светящаяся зелёная ступня входит в кадр справа, почти вровень с самой головой, и выставлена поперёк картины, будто только что вышла на сцену. Две формы соприкасаются, но не борются: голова улыбается, ступня покоится. Здесь есть старая, хитрая комедия — части тела одного существа разыгрывают маленькую пьесу для другого.",
+      "w2.pull": "«Я не пишу людей. Я пишу лицо, которое веками ещё не умыто».",
+      "w2.p3": "Цветовая пара делает эту работу безошибочно поздним Целковым: глубокий церковный фиолет против кислотного, электрического зелёного. Оба нанесены тонкими лессировками — маслом поверх масла, неделя за неделей, до тех пор пока поверхность не начнёт держать свет изнутри. Подойдите ближе — и фиолетовый как будто дышит; отойдите — и зелёная ступня отрывается от холста, как сценический вырез.",
+      "w3.title": "Бильярд.", "w3.titleShort": "Бильярд", "w3.size": "Масло, холст · 97 × 195 см",
+      "w3.stamp": "Заметки № 03",
+      "w3.h3": "Двое игроков, одна <em>бесконечная</em> партия.",
+      "w3.cap": "Развеска «Бильярда» в галерее «SuperHow», Вильнюс — день монтажа.",
+      "w3.p1": "«Бильярд» необычно широк — почти два метра в длину при всего девяноста семи сантиметрах высоты. Намеренное синемаскоп-кадрирование заставляет читать картину слева направо, как фриз. Две маски Целкова смотрят друг на друга через стол: одна ярко-зелёная, другая горячо-маджентовая, обе сжимают кии толстыми, будто бы в перчатках, кулаками.",
+      "w3.p2": "Кии ведут всю хореографию. Они пересекают холст, как балки в ренессансном распятии, деля картину на геометрические панели тёмно-бирюзового и бутылочно-зелёного. Единственный маленький шар, затерявшийся в левом нижнем углу рядом с зелёной кистью, почти проходит незамеченным — игра ведь не про шар.",
+      "w3.pull": "«Живопись — единственная тишина, которой я доверяю».",
+      "w3.p3": "Если «Голова с ногами» — это одно тело в разговоре с собой, то «Бильярд» — это пара, застывшая в патовой ситуации. Оба лица улыбаются той же бесстрастной улыбкой, которую Целков пишет пятьдесят лет; меняется только цвет. Вместе две эти картины образуют маленький театр — соло, затем дуэт — одного и того же стойкого персонажа.",
+      "w3.p4": "Написанный в Париже в 2013 году, «Бильярд» опередил «Голову с ногами» всего на год и хранился у художника как часть частной студийной серии. Здесь он впервые показан рядом со своим спутником.",
+      "quote.text": "Я всю жизнь писал одно лицо. И всё ещё не закончил.",
+      "contact.lede": "Уточнить условия приобретения картины:",
+      "contact.rf": "РФ", "contact.rf.name": "Алексей Раков",
+      "contact.lt": "ЛТ", "contact.lt.name": "Дмитрий Слобода",
+      "footer.copy": "© 2026 · Кураторская презентация",
+      "footer.cat": "Каталог · 03 работы"
+    }
+  };
+  function applyLang(lang) {
+    const dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k] != null) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const k = el.getAttribute('data-i18n-html');
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('tselkov.lang', lang); } catch(e) {}
+  }
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => applyLang(b.getAttribute('data-lang')));
+  });
+  let saved = 'en';
+  try { saved = localStorage.getItem('tselkov.lang') || 'en'; } catch(e) {}
+  applyLang(saved);
+})();
+</script>
+</body>
+</html>

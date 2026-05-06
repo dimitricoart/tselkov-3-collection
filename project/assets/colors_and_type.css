@@ -1,0 +1,332 @@
+/* =======================================================================
+   CoArt Design System — Tokens
+   Two sibling systems share ONE brand (CoArt / Collaborative Art Marketplace)
+   but express it differently. Use `data-coart="v1"` or `data-coart="v2"` on
+   <html>, <body>, or any scope to switch the whole theme.
+   v1 — "White Paper" era: dark-teal deck, magenta→cyan gradient bar,
+        slab-serif, flat-vector editorial illustration. (2018–19)
+   v2 — "Social" era:       white-first, multi-stop warm→cool gradient
+        blocks, tall serif display headlines, pixel/mosaic motif. (2019+)
+   ======================================================================= */
+
+/* ---------- webfonts ---------------------------------------------------- */
+/* Brand-supplied: Inter (UI / sans). */
+@font-face{
+  font-family:'Inter';
+  src:url('./fonts/Inter_18pt-Regular.ttf') format('truetype');
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Inter';
+  src:url('./fonts/Inter_18pt-Medium.ttf') format('truetype');
+  font-weight:500; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:'Inter';
+  src:url('./fonts/Inter_18pt-SemiBold.ttf') format('truetype');
+  font-weight:600; font-style:normal; font-display:swap;
+}
+/* Display + body serifs from Google Fonts.
+   Playfair Display replaces Rozha One — covers Cyrillic + Latin Extended.
+   Roboto Slab kept for v1 whitepaper era; PT Serif for body across both eras. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Slab:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* =========================== BASE (SHARED) ============================= */
+:root {
+  /* -- brand primitives (raw swatches, shared across both systems) -- */
+  --coart-teal-900: #2F3F40;  /* darker than bg, headings on light */
+  --coart-teal-800: #394B4A;  /* v1 page background, "graphite teal" */
+  --coart-teal-700: #44595A;
+  --coart-teal-500: #3AB8BC;  /* infographic teal */
+  --coart-teal-300: #9FE3E6;  /* light teal fills in diagrams */
+  --coart-teal-100: #D8F1F2;
+
+  --coart-cyan-500: #34C4C4;  /* end of v1 gradient (cyan) */
+
+  --coart-magenta-500: #DC1C54; /* start of v1 gradient, also social pink */
+  --coart-pink-600:    #C81D5F;
+  --coart-pink-300:    #F4A9A6;
+
+  --coart-coral-500: #E94E4E;  /* infographic red (customer/artist circles) */
+  --coart-coral-300: #F29B97;
+
+  --coart-purple-600: #6A3D9C;  /* v2 purple block */
+  --coart-purple-400: #9E7BC7;
+
+  --coart-orange-500: #FD8B18;  /* v2 warm gradient start */
+  --coart-orange-300: #FFC58A;
+  --coart-mustard-300: #FEE681; /* wallet / ribbon tags */
+
+  --coart-olive-500:  #8EAE7D;  /* v2 mid-gradient olive */
+  --coart-green-500:  #5BB58C;
+
+  --coart-ink-900: #111314;     /* near-black text */
+  --coart-ink-800: #1E2627;
+  --coart-ink-500: #5C6B6C;     /* secondary text */
+  --coart-ink-300: #9BA7A8;
+  --coart-paper:   #FFFFFF;
+  --coart-paper-soft: #F6F5F1;  /* warm off-white used in print layouts */
+  --coart-paper-edge: #E6E3DB;
+
+  /* -- signature gradients (used as color blocks behind white text) -- */
+  --coart-grad-v1:       linear-gradient(90deg, #DC1C54 0%, #34C4C4 100%);
+  --coart-grad-v2-warm:  linear-gradient(90deg, #FD8B18 0%, #E9A848 33%, #8EAE7D 66%, #30BFC3 100%);
+  --coart-grad-v2-pink:  linear-gradient(135deg, #C81D5F 0%, #6A3D9C 100%);
+  --coart-grad-v2-green: linear-gradient(135deg, #FD8B18 0%, #8EAE7D 55%, #30BFC3 100%);
+  --coart-grad-v2-teal:  linear-gradient(135deg, #30BFC3 0%, #8EAE7D 55%, #FD8B18 100%);
+
+  /* -- typography scales (shared numeric ramp) -- */
+  --font-size-xs:   12px;
+  --font-size-sm:   14px;
+  --font-size-base: 16px;
+  --font-size-lg:   18px;
+  --font-size-xl:   22px;
+  --font-size-2xl:  28px;
+  --font-size-3xl:  36px;
+  --font-size-4xl:  48px;
+  --font-size-5xl:  64px;
+  --font-size-6xl:  88px;
+
+  --line-tight:  1.12;
+  --line-snug:   1.28;
+  --line-normal: 1.45;
+  --line-loose:  1.7;
+
+  /* -- spacing (8pt grid + 4pt half-step) -- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* -- radii. CoArt loves HARD corners. Use radius only for icon chips. -- */
+  --radius-none: 0;
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-pill: 999px;
+  --radius-full: 50%;    /* infographic persona circles */
+
+  /* -- hairlines / borders -- */
+  --border-hair: 1px;
+  --border-thick: 2px;
+  --border-heavy: 4px;
+
+  /* -- shadows (CoArt is NOT shadow-heavy; used sparingly for cards) -- */
+  --shadow-sm: 0 1px 2px rgba(17,19,20,.06), 0 0 0 1px rgba(17,19,20,.04);
+  --shadow-md: 0 8px 24px -8px rgba(17,19,20,.12), 0 2px 4px rgba(17,19,20,.04);
+  --shadow-lg: 0 24px 48px -16px rgba(17,19,20,.18), 0 4px 8px rgba(17,19,20,.05);
+  /* dark-mode glow used on v1 dark surfaces */
+  --shadow-v1-glow: 0 0 0 1px rgba(52,196,196,.25), 0 20px 50px -20px rgba(0,0,0,.5);
+
+  /* -- motion -- */
+  --ease-out-soft: cubic-bezier(.22,.61,.36,1);
+  --ease-in-out:   cubic-bezier(.65,.05,.36,1);
+  --dur-fast: 120ms;
+  --dur-med:  220ms;
+  --dur-slow: 420ms;
+
+  /* -- font stacks -- */
+  --font-serif-display: "Playfair Display", "PT Serif", Georgia, serif; /* v2 tall display — Cyrillic + Latin Extended */
+  --font-serif-slab:    "Roboto Slab", "Museo Slab", "PT Serif", Georgia, serif; /* v1 slab */
+  --font-serif-body:    "PT Serif", Georgia, "Times New Roman", serif;
+  --font-sans:          "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:          "JetBrains Mono", "SF Mono", Menlo, monospace;
+  --font-logo:          "Inter", sans-serif; /* used only for CSS logo recreation */
+}
+
+/* ========================= V1 — WHITE PAPER ============================ */
+[data-coart="v1"], .coart-v1 {
+  --bg:            var(--coart-teal-800);
+  --bg-alt:        var(--coart-teal-900);
+  --surface:       #445658;         /* card on dark */
+  --surface-ink:   #FFFFFF;
+  --fg-1:          #FFFFFF;         /* primary text on dark */
+  --fg-2:          rgba(255,255,255,.78);
+  --fg-3:          rgba(255,255,255,.56);
+  --hairline:      rgba(255,255,255,.14);
+  --accent:        var(--coart-magenta-500);
+  --accent-2:      var(--coart-cyan-500);
+  --gradient:      var(--coart-grad-v1);
+
+  /* v1 uses SLAB serif for display + body */
+  --display-font:  var(--font-serif-slab);
+  --body-font:     var(--font-serif-slab);
+  --ui-font:       var(--font-sans);
+}
+
+/* ========================= V2 — SOCIAL / MKTG ========================= */
+[data-coart="v2"], .coart-v2 {
+  --bg:            var(--coart-paper);
+  --bg-alt:        var(--coart-paper-soft);
+  --surface:       #FFFFFF;
+  --surface-ink:   var(--coart-ink-900);
+  --fg-1:          var(--coart-ink-900);
+  --fg-2:          var(--coart-ink-500);
+  --fg-3:          var(--coart-ink-300);
+  --hairline:      rgba(17,19,20,.08);
+  --accent:        var(--coart-pink-600);
+  --accent-2:      var(--coart-teal-500);
+  --gradient:      var(--coart-grad-v2-warm);
+
+  /* v2 uses a TALL display serif for headlines, PT Serif for body */
+  --display-font:  var(--font-serif-display);
+  --body-font:     var(--font-serif-body);
+  --ui-font:       var(--font-sans);
+}
+
+/* ====================== SEMANTIC ELEMENT STYLES ======================== */
+/* Default to v1 if nothing is set (matches the original white-paper era). */
+:where([data-coart="v1"], .coart-v1, body:not([data-coart]):not(.coart-v2)) h1,
+:where([data-coart="v1"], .coart-v1) .h1 {
+  font-family: var(--font-serif-slab);
+  font-weight: 400;
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-tight);
+  letter-spacing: -0.005em;
+  color: var(--fg-1, var(--coart-teal-900));
+  text-wrap: pretty;
+}
+:where([data-coart="v2"], .coart-v2) h1,
+:where([data-coart="v2"], .coart-v2) .h1 {
+  font-family: var(--font-serif-display);
+  font-weight: 400;
+  font-size: var(--font-size-5xl);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--fg-1);
+  text-wrap: balance;
+}
+
+h2, .h2 {
+  font-family: var(--display-font, var(--font-serif-slab));
+  font-weight: 400;
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-snug);
+  color: var(--fg-1);
+  margin: 0 0 var(--space-4);
+}
+h3, .h3 {
+  font-family: var(--display-font, var(--font-serif-slab));
+  font-weight: 500;
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-snug);
+  color: var(--fg-1);
+  margin: 0 0 var(--space-3);
+}
+h4, .h4 {
+  font-family: var(--ui-font, var(--font-sans));
+  font-weight: 600;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-normal);
+  color: var(--fg-1);
+  letter-spacing: 0.01em;
+  margin: 0 0 var(--space-2);
+}
+p, .p {
+  font-family: var(--body-font, var(--font-serif-body));
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: var(--line-loose);
+  color: var(--fg-2, var(--coart-ink-800));
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+.lead {
+  font-family: var(--body-font);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-normal);
+  color: var(--fg-1);
+  font-style: italic;
+}
+small, .small, .caption {
+  font-family: var(--ui-font);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+.overline {
+  font-family: var(--ui-font);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+blockquote, .quote {
+  font-family: var(--font-serif-slab);
+  font-size: var(--font-size-2xl);
+  line-height: 1.35;
+  color: var(--fg-1);
+  margin: 0;
+  padding-left: var(--space-5);
+  position: relative;
+}
+blockquote::before, .quote::before {
+  content: "\201C\201C"; /* double open-quote doubled for CoArt's twin-tick mark */
+  position: absolute;
+  left: 0; top: -0.1em;
+  color: var(--coart-paper);
+  font-family: var(--font-serif-slab);
+  font-size: 1em;
+  letter-spacing: -0.2em;
+  opacity: .95;
+}
+cite {
+  font-family: var(--body-font);
+  font-style: italic;
+  font-size: var(--font-size-lg);
+  color: var(--fg-2);
+}
+code, kbd, .mono {
+  font-family: var(--font-mono);
+  font-size: .92em;
+  background: rgba(17,19,20,.05);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  color: var(--fg-1);
+}
+
+/* generic page background helper */
+.coart-page {
+  background: var(--bg, var(--coart-paper));
+  color: var(--fg-1, var(--coart-ink-900));
+  font-family: var(--body-font);
+  min-height: 100%;
+}
+
+/* =========================== HELPERS =================================== */
+.coart-gradient-bar {
+  background: var(--gradient);
+  color: #fff;
+  padding: var(--space-4) var(--space-5);
+  font-family: var(--font-serif-slab);
+  display: inline-block;
+}
+.coart-divider {
+  height: 3px;
+  background: var(--gradient);
+  width: 100%;
+  border: none;
+  margin: 0;
+}
+
+/* The twin-tick opening-quote mark CoArt uses everywhere */
+.coart-ticks::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em; height: 0.7em;
+  margin-right: 0.3em;
+  background-image:
+    linear-gradient(white,white),
+    linear-gradient(white,white);
+  background-size: 0.18em 0.52em, 0.18em 0.52em;
+  background-position: 0 0, 0.32em 0;
+  background-repeat: no-repeat;
+  vertical-align: -0.06em;
+}
